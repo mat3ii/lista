@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LISTA2025</title>
+<style>
+    body {
+        font-family: 'Verdana', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        color: #fff;
+    }
+
+    header {
+        background: #ff6700;
+        color: white;
+        padding: 1rem;
+        text-align: center;
+    }
+
+header input {
+    padding: 0.3rem;
+    border-radius: 4px;
+    border: none;
+    font-size: 1rem;
+    margin-left: 0.3rem; /* <--- aggiunge spazio a sinistra */
+}
+
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        background: #111;
+    }
+
+nav button {
+    margin: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: #00ff00; /* verde neon per il testo */
+    background: #111; /* sfondo scuro per far risaltare il neon */
+    border: 2px solid #00ff00; /* bordo verde neon */
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-shadow: 
+        0 0 5px #00ff00,
+        0 0 10px #00ff00,
+        0 0 20px #00ff00; /* effetto neon sul testo */
+    box-shadow: 
+        0 0 5px #00ff00,
+        0 0 10px #00ff00,
+        0 0 20px #00ff00; /* bagliore sul bottone */
+    transition: 0.3s;
+}
+    nav button.active {
+        background: #ff6700;
+    }
+nav button:hover {
+    color: #ffffff; /* testo bianco quando hover */
+    box-shadow: 
+        0 0 10px #ffff00,
+        0 0 20px #ffff00,
+        0 0 30px #ffff00; /* bagliore più intenso */
+}
+
+    main {
+        padding: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .product {
+        border: 1px solid #ff6700;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem;
+        width: 180px;
+        text-align: center;
+        background-color: #111;
+    }
+
+    .product img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .product h3 {
+        font-family: 'Tahoma', sans-serif;
+        font-size: 1rem;
+        color: #ff6700;
+    }
+
+    .product p {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        color: #fff;
+        margin: 0.3rem 0;
+    }
+
+    .product a {
+        display: block;
+        margin-top: 0.5rem;
+        color: #ff6700;
+        text-decoration: underline;
+        font-size: 0.85rem;
+    }
+
+    .product button {
+        margin-top: 0.5rem;
+        padding: 0.3rem 0.5rem;
+        color: #fff;
+        background: #ff6700;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+#cart {
+    position: fixed;      /* fisso rispetto alla finestra */
+    top: 60px;            /* distanza dal bordo superiore */
+    left: 20px;           /* distanza dal bordo sinistro */
+    width: 180px;         /* più piccolo rispetto a prima */
+    max-height: 250px;    /* altezza ridotta */
+    background: #111;
+    border: 1px solid #ff6700;
+    padding: 0.3rem 0.5rem; /* padding compatto */
+    border-radius: 8px;
+    overflow-y: auto;
+    z-index: 100;
+    font-size: 0.8rem;    /* testo più piccolo */
+}
+
+
+    }
+
+    #cart h2 {
+        margin-top: 0;
+        color: #ff6700;
+    }
+.neon-text {
+    color: #ffff00; /* giallo brillante */
+    font-weight: bold;
+    text-shadow: 
+        0 0 5px #ffff00,
+        0 0 10px #ffff00,
+        0 0 20px #ffff00,
+        0 0 40px #ffff00; /* effetto neon */
+}
+#share-cart {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #25D366; /* verde WhatsApp */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#share-cart:hover {
+    background: #128C7E; /* verde più scuro quando hover */
+}
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        margin: 0.5rem 0;
+        font-family: 'Courier New', monospace;
+    }
+
+    .cart-item button {
+        background: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        padding: 0 5px;
+    }
+.titolo-bianco {
+    color: #ffffff;              /* bianco puro */
+    font-family: 'Montserrat', 'Arial', sans-serif;  /* font moderno */
+    font-size: 3rem;             /* grande impatto */
+    font-weight: 900;            /* cicciottello/grassetto estremo */
+    text-align: center;
+    letter-spacing: 2px;         /* spazio tra lettere */
+    margin: 1rem 0;              /* spazio sopra e sotto */
+}
+
+
+
+
+
+    @media (max-width: 600px) {
+        main {
+            flex-direction: column;
+            align-items: center;
+        }
+        #cart {
+            position: static;
+            width: 90%;
+            margin: 1rem auto;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+   <h1 class="titolo-bianco">LISTA 2025</h1>
+
+
+<label>Imposta il tuo budget: €<input type="number" id="budget" min="0"></label>
+   <p class="neon-text">10% di SCONTO sopra i 100€!!</p>
+
+
+</header>
+
+<nav>
+    <button class="active" data-category="petardi">Petardi</button>
+    <button data-category="fontane">Fontane</button>
+    <button data-category="bengala">Bengala</button>
+    <button data-category="spettacoli">Spettacoli e Batterie</button>
+    <button data-category="razzi">Razzi</button>
+    <button data-category="monogetto">Monogetto/Single Shot</button>
+</nav>
+
+<main id="products"></main>
+
+<div id="cart">
+    <h2>Carrello</h2>
+    <div id="cart-items"></div>
+    <p><strong>Totale: €<span id="total">0</span></strong></p>
+	    <button id="share-cart">Condividi su WhatsApp</button>
+
+</div>
+
+<script>
+const budgetInput = document.getElementById('budget');
+let budget = 0;
+
+budgetInput.addEventListener('change', () => {
+    budget = parseFloat(budgetInput.value) || 0;
+    updateCart();
+});
+
+const productsData = {
+    petardi: [
+        {name:"Kalashnikov 40 Big Magic Fire", price:1, img:"https://www.pirotecnicasarro.com/3682-large_default/kalashnikov-40-big-magic-fire.jpg"},
+        {name:"Pallina Magica 6 pezzi", price:1, img:"https://www.trischitti.it/16366-thickbox_default/petardo-pallina-magica-f2-confezione-da-6-pz.jpg"},
+        {name:"Raudo 50 pezzi Magic Fire", price:2, img:"https://mezzanotte-di-fuoco.myshopify.com/cdn/shop/products/111x_480x480.jpg?v=1605882554"},
+        {name:"Mega Magnum 15 pezzi Magic", price:2, img:"https://pirotecnicafrm.it/wp-content/uploads/2024/01/mega-magnum-15-pezzi-i-razzi-e1705519332796.webp"},
+        {name:"Storm 20 pezzi Borgonovo", price:2, img:"https://www.zeusparty.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/e/petardi-storm-borgonovo--.jpg"},
+        {name:"Kalashnikov 200 colpi Magic Fire", price:2, img:"https://pirotecnicarende.com/wp-content/uploads/2023/09/IMG_20230915_105752.png"},
+        {name:"Raudo Skorpion 20 pezzi", price:2, img:"https://www.fuochionline.it/wp-content/uploads/2023/12/skorpion.jpg"},
+        {name:"Petardo Track Scudo", price:2, img:"https://www.pirotecnicasarro.com/1654-medium_default/petardo-track-romano.jpg"},
+        {name:"Track Rana 5 pezzi Teanese", price:2, img:"https://i0.wp.com/www.palloniepalloncini.it/wp-content/uploads/2021/10/P0117-000-10753.jpg?fit=650%2C650&ssl=1"},
+        {name:"Kalashnikov 50 Big 2 pezzi", price:2, img:"https://www.pirotecnicasarro.com/3708-large_default/kalashnikov-50-big-2-pezzi-magic-fire.jpg"},
+        {name:"Magnum Zeus 20 pezzi Magic Fire", price:2, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOu8dYa7HAbtYcs_lAE3kvP1pVVGDSiloz7A&s"},
+        {name:"Magnum Cinese 20 pezzi", price:2, img:"https://mazzarella.it/13867-large_default/magnum-cina-boom-n2-pz20.jpg"},
+        {name:"Frusta Scoppiettante 3", price:4, img:"https://pirotecnicarende.com/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-18-at-20.06.08-600x539.jpeg"},
+        {name:"Pallone di Maradona Magic Fire", price:4, img:"https://pirotecnicarende.com/wp-content/uploads/2023/10/pallone-di-maradona-magic-fire-1.jpg"},
+        {name:"Petardo Trueno Big 30 pezzi", price:4, img:"https://vetrinalive-prod.s3.eu-south-1.amazonaws.com/products/39883/NQtCrrgDtPqTevjJ2qvjiqX7eUcSTFgWu5QrD8hN.jpeg"},
+        {name:"Flash Thunder 40 pezzi", price:4, img:"https://www.trischitti.it/18916-medium_default/petardo-flash-thunder-f2-vd-confezione-da-40-pz.jpg"},
+        {name:"Petardo Track Rendino Scudo", price:4, img:"https://www.piroworks.com/cdn/shop/products/TracRendinaF2_1445x.png?v=1668682299"},
+        {name:"Red Magnum 20 pezzi Borgonovo", price:4.5, img:"https://uborgonovo.it/wp-content/uploads/2025/03/borgonovo-petardo-red-magnum.png"},
+        {name:"Magnum Ciak Dum F2 0,30 g", price:4.5, img:"https://www.pirotecnicasarro.com/3951-large_default/ciak-dum-p1-20-pezzi.jpg"},
+        {name:"Demon a sfregamento Manna", price:4.5, img:"https://www.pirotecnicasarro.com/1659-medium_default/sandokan-a-sfregamento-manna-50-pezzi.jpg"},
+        {name:"Magnum con miccia 20 pezzi", price:4.5, img:"https://www.trischitti.it/18921-large_default/petardo-magnum-con-miccia-f2-vd-confezione-da-20-pz.jpg"},
+        {name:"Sandokan a sfregamento", price:5, img:"https://www.pirotecnicasarro.com/1656-medium_default/sandokan-a-sfregamento-manna-50-pezzi.jpg"},
+        {name:"Top Magnum 20 pezzi Borgonovo", price:5, img:"https://www.itabweb.com/images/thumbs/0076051_PIFBOR0104B638550166662587483_550.jpeg"},
+        {name:"Kalashnikov 500 colpi Magic Fire", price:5, img:"https://pirotecnicarende.com/wp-content/uploads/2023/09/IMG_20230915_105812.png"},
+        {name:"Magnum Thor 30 pezzi", price:8, img:"https://www.pirotecnicasarro.com/1988-large_default/thor-30-pezzi.jpg"},
+        {name:"Mini Thor 50 pezzi", price:8, img:"https://vetrinalive-prod.s3.eu-south-1.amazonaws.com/products/17998/nbTzNdyfNojciAtfaWlKPfmy5MfR46CIubAJJZOj.jpeg"},
+        {name:"Ciak Dum P1 20 pezzi", price:4.5, img:"https://m.media-amazon.com/images/I/61z-pQbDISL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg"},
+        {name:"Magic Barrel 4 pezzi Borgonovo", price:7, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLHGhwusRkG2rWMBZV1nqNUYlKtXCgKq0UlQ&s"},
+        {name:"Ciak Dum 17.2 g 6 pezzi", price:9, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu0fJBFcG4LxRBRUvwazdcmpwUuTJDM47x0w&s"},
+        {name:"NEW MINI THUNDER 6 PEZZI", price:9, img:"https://www.trischitti.it/19661-large_default/petardo-mini-thunder-new-p1-vc-confezione-da-6-pz.jpg"},
+        {name:"Petardo Toro 10 pezzi", price:9, img:"https://mezzanotte-di-fuoco.myshopify.com/cdn/shop/files/toro_1024x1024.jpg?v=1731499100"},
+        {name:"Petardo Lupo P1", price:11, img:"https://www.nbbeventi.com/mediacontrib/2019/11/lupo-p1.jpg"},
+        {name:"Petardo Monello", price:12, img:"https://pirotecnicafrm.it/wp-content/uploads/2023/09/Petardi-MONELLO-1-Scatola-10-pezzi.webp"}
+    ],
+    fontane: [
+        {name:"CARRO ARMATO TEANESE", price:3, link:"https://www.youtube.com/shorts/nZeOdPSqeBc"},
+        {name:"CONO FONT 3 PEZZI MAGIC FIRE", price:3, link:"https://www.youtube.com/shorts/nuF6JvNnaXk"},
+        {name:"FONTANA CARDELLINO 2 PEZZI MAGIC FIRE", price:5, link:"https://www.youtube.com/watch?v=GLbx3arPcwk"},
+        {name:"FONTANA CUCKOO 2 PEZZI MAGIC FIRE", price:5, link:"https://www.youtube.com/watch?v=Pu5XZMr04y0"},
+        {name:"VULCANO MOON ARGENTO", price:5, link:"https://www.youtube.com/watch?v=Or6xvWkP9Ys"},
+        {name:"FONTANA SCILLA MAGIC FIRE", price:5, link:"https://www.youtube.com/watch?v=VBV3QVwtFfQ"},
+        {name:"FONTANA TT 6 PEZZI MAGIC FIRE", price:5, link:"https://www.youtube.com/shorts/1meazaNGJPo"},
+        {name:"APE REGINA 2 PEZZI MAGIC FIRE", price:5, link:"https://www.youtube.com/watch?v=ND0c7cgqkyg"},
+        {name:"TORRE DI ENNA 2 PEZZI MAGIC FIRE", price:5},
+        {name:"FONTANA GRANDE FESTA 2 PEZZI MAGIC FIRE", price:8, link:"https://www.youtube.com/watch?v=MkhLz_-YmbE"},
+        {name:"FONTANA TORRE DI PISA MAGIC FIRE", price:8, link:"https://www.youtube.com/watch?v=uoQ6Nb-YucE"},
+		{name:"FONTANA KROTON MAGIC FIRE", price:8, link:"https://www.youtube.com/watch?v=UXrq9Z29dcM"},
+		{name:"APOLLO 11 2 PEZZI MAGIC FIRE", price:10, link:"https://www.youtube.com/watch?v=XkL1a0wrTtk"},
+		{name:"FONTANA MOZART MAGIC FIRE", price:10, link:"https://www.youtube.com/watch?v=i92bAikGqq8"},
+		{name:"FONTANA POKER FACE 4 PEZZI MAGIC FIRE", price:12, link:"https://www.youtube.com/watch?v=z5lt_qQRjzg"},
+		{name:"FONTANA BRONZI MAGIC FIRE", price:12},
+		{name:"SPLENDIDI FIORI MAGIC FIRE", price:12, link:"https://www.youtube.com/watch?v=7EQU5lYviVA"},
+		{name:"RE DELLA FORESTA MAGIC FIRE", price:12, link:"https://www.youtube.com/watch?v=st2AmbMAqg0"},
+		{name:"FONTANA PLEBISCITO MAGIC FIRE", price:12},
+		{name:"FONTANA FREDDA 4 METRI 40 SECONDI ARGENTO BLU PYRO", price:12, link:"https://www.youtube.com/watch?v=wo7_DAuScUk"},
+		{name:"FONTANA DI TREVI MAGIC FIRE", price:14, link:"https://www.youtube.com/watch?v=mEdoBp7kfEA"},
+		{name:"FONTANA ORO NUCLEO BLU 4 PEZZI PYROGIOCHI", price:16, link:"https://www.youtube.com/watch?v=2V-8hH6AAtk"},
+		{name:"CONO VESUVIO 2 PEZZI MAGIC FIRE", price:16, link:"https://www.youtube.com/watch?v=PPRjt77urik"},
+		{name:"FONTANA CASTEL DEL MONTE MAGIC FIRE", price:16, link:"https://www.youtube.com/shorts/NpdLKZrSU-o"},
+		{name:"FONTANA PONTE SULLO STRETTO MAGIC FIRE", price:18, link:"https://www.youtube.com/watch?v=_85LuCKaghk"},
+		{name:"MONTE BIANCO MAGIC FIRE", price:18, link:"https://www.youtube.com/watch?v=mZhqJNduebI"},
+		{name:"FONTANA PORTA FORTUNA MAGIC FIRE", price:20},
+		{name:"FONTANA PANZER MAGIC FIRE", price:20, link:"https://www.youtube.com/watch?v=a8fvTriR3aQ"},
+		{name:"FONTANA RE ALARICO MAGIC FIRE", price:23, link:"https://www.youtube.com/watch?v=1PIQJUKBsBw"},
+		{name:"FONTANA SKANDERBEG MAGIC FIRE", price:23},
+		{name:"FONTANA TROPEA MAGIC FIRE", price:27, link:"https://www.youtube.com/watch?v=fSdtC6yumOY"}
+  ],
+    
+    bengala: [
+        {name:"BENGALA 50 CENTIMETRI 2 PEZZI", price:7, link:"https://www.youtube.com/watch?v=7-AeF_nW-r0"},
+        {name:"SUPER SILVER WATERFALL 2 PEZZI", price:12, link:"https://www.youtube.com/watch?v=amRjyPh4E7E"}
+    ],
+    spettacoli: [
+        {name:"ELEPHANT 20 COLPI TEANESE", price:16, link:"https://www.youtube.com/watch?v=NStPmthG0RE"},
+        {name:"WOLF 16 COLPI TEANESE", price:16, link:"https://www.youtube.com/watch?v=omRpnn2-UlM"},
+		  {name:"RAINBOW STROBE 25 COLPI", price:16},
+    {name:"GATLING 240 COLPI TEANESE", price:14, link:"https://www.youtube.com/watch?v=f8khBb1eFQk"},
+    {name:"SINGLE ROW ORANGE COMET 7", price:14},
+    {name:"VANVITELI 16 COLPI TEANESE", price:20, link:"https://www.youtube.com/watch?v=xjiMVgOg1FE"},
+    {name:"DOUBLE ROW GOLD BROCADE", price:20, link:"https://www.youtube.com/watch?v=C8-9Maackro"},
+    {name:"HARLOK SMALL 49 COLPI GOLD", price:23, link:"https://www.youtube.com/watch?v=EWJyaK2i06o"},
+    {name:"LILY MAGNOLIA VENTI DI GUERRA 49 COLPI", price:27, link:"https://www.youtube.com/watch?v=0tbW3nKJXBY"},
+    {name:"LILY MAGNOLIA MONA LISA 49", price:27, link:"https://www.youtube.com/watch?v=RH_g5zufx7s"},
+    {name:"LILY MAGNOLIA OMBRE ROSSE", price:27, link:"https://www.youtube.com/watch?v=E-FMnTb1gAg#"},
+    {name:"MONORIGA FUMATA ROSA 10", price:27, link:"https://www.youtube.com/watch?v=jEog5l5NKJg"},
+    {name:"MONORIGA FUMATA BLU 10", price:27, link:"https://www.youtube.com/watch?v=Ssr8z8WqlCY"},
+    {name:"DRAGON NEW 19 COLPI GOLD", price:29, link:"https://www.youtube.com/shorts/SrrFGgGvy0k"},
+ {name:"DOUBLE ROW RED STROBE", price:27, link:"https://www.youtube.com/watch?v=C8-9Maackro"},
+    {name:"SPETTACOLO SILENZIOSO 2 50", price:29, link:"https://www.youtube.com/watch?v=Jk-fNW8Q-ns"},
+    {name:"LAGO DI ISEO 78 COLPI TEANESE", price:40, link:"https://www.youtube.com/watch?v=5j2ykTMF_GY"},
+    {name:"SAN FRANCISCO 50 COLPI GOLD", price:40, link:"https://www.youtube.com/shorts/7XAAsqIRexE"},
+    {name:"BROCADE Z 49 COLPI GOLD DRAGON", price:35, link:"https://www.youtube.com/watch?v=qbaJnYGc33Y"},
+    {name:"COLOR DAHLIA 49 COLPI GOLD", price:35, link:"https://www.youtube.com/watch?v=ftnsOqDP91k"},
+    {name:"ERAGON 49 COLPI GOLD DRAGON", price:35, link:"https://www.youtube.com/watch?v=eO8Pgtibdj8"},
+    {name:"LADY 49 COLPI GOLD DRAGON", price:35, link:"https://www.youtube.com/watch?v=6Bim8qEcOzw"},
+    {name:"SPIDER COLOR CRY 49 COLPI", price:35, link:"https://www.youtube.com/watch?v=RVH0wmsGMSE"},
+    {name:"SILVER SKY 49 COLPI GOLD", price:35, link:"#", link:"https://www.youtube.com/watch?v=HXy23gnUcmU"},
+    {name:"WONDERLAND 25 COLPI PYROGIOCHI", price:17, link:"https://www.youtube.com/watch?v=JPY4-RwwF8w"},
+    {name:"ATLANTIS 25 COLPI PYROGIOCHI", price:17, link:"https://www.youtube.com/watch?v=KHlH-IdEHOI"},
+    {name:"CAMELOT 25 COLPI PYROGIOCHI", price:17, link:"https://www.youtube.com/watch?v=_giqc3twqIU"},
+    {name:"NEVERLAND 25 COLPI PYROGIOCHI", price:17, link:"https://www.youtube.com/watch?v=vZHmq6S27fg"},
+    {name:"LAGO DI COMO 49 COLPI TEANESE", price:17, link:"https://www.youtube.com/watch?v=mpAupBIsEhY"},
+    {name:"GATLIN 280 COLPI TEANESE", price:17, link:"https://www.youtube.com/watch?v=hJ8Y-RX1gkE"},
+    {name:"LAGO DI BRACCIANO 49 COLPI", price:20, link:"https://www.youtube.com/watch?v=TAt6TRUwdGs"},
+    {name:"THOMAS 49 COLPI TEANESE", price:55, link:"https://www.youtube.com/shorts/14LZQUh3uB8"},
+    {name:"MARIPOSAS 70 COLPI TEANESE", price:55, link:"https://www.youtube.com/watch?v=gGEIj3Jn4fw"},
+    {name:"GRANDE ONDA BLU 30 COLPI", price:55},
+    {name:"GRANDE ONDA ROSA 30 COLPI", price:55},
+    {name:"CROWN BLUE 49 COLPI GOLD", price:55, link:"https://www.youtube.com/watch?v=36L0Nv4Qzik"},
+    {name:"RED STROBE SPIDER 49 COLPI", price:55, link:"https://www.youtube.com/watch?v=1HwFvTjBFOY"},
+    {name:"CRACKLING PURPLE TIMERAIN", price:55, link:"https://www.youtube.com/watch?v=HvqbFac71nQ"},
+    {name:"SILVER CROWN Z 50 COLPI GOLD", price:55, link:"https://www.youtube.com/watch?v=Qo7_qWqx9Ik"},
+    {name:"FLASH CROWN Z 50 COLPI GOLD", price:55, link:"https://www.youtube.com/watch?v=RrL_Y2dOeU4"},
+    {name:"TWO SIDE SHOW 49 COLPI GOLD", price:55, link:"https://www.youtube.com/watch?v=cjvAWAEigH0"},
+    {name:"ARIETE 50 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/watch?v=HXvR6dLZhQA"},
+    {name:"WHITE ANGEL SMALL 50 COLPI", price:45, link:"https://www.youtube.com/watch?v=ns8bC1zm-6w"},
+    {name:"CRACKLING BOUQUET 50 COLPI", price:45, link:"https://www.youtube.com/shorts/HdwAqZtGJBQ"},
+    {name:"VIRGO 100 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/watch?v=OBFNO-FD_9c"},
+    {name:"SAGITTARIUS 100 COLPI GOLD", price:45, link:"https://www.youtube.com/watch?v=jqjm3G6E6jI"},
+    {name:"SCORPIO 100 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/watch?v=rj737Wmod7w"},
+    {name:"TAURUS 100 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/watch?v=okG-u3y4TuY"},
+    {name:"ASSASSINE RED & GREEN 49", price:45, link:"https://www.youtube.com/shorts/VuP0vNZS2iM"},
+    {name:"ASSASSIN CRY 49 COLPI GOLD", price:45, link:"https://www.youtube.com/watch?v=1mhSAFrdlrw"},
+    {name:"LAS VEGAS 50 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/watch?v=7gvNiV-g2ZI"},
+    {name:"NEW YORK 50 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/shorts/qZL5XwfKwGQ"},
+    {name:"SEATTLE 50 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/shorts/2yy1tOOtNeo"},
+    {name:"SAN DIEGO 50 COLPI GOLD DRAGON", price:45, link:"https://www.youtube.com/shorts/f0zvCXcfhVg"},
+    {name:"FRINGE NEW 25 COLPI GOLD", price:45, link:"https://www.youtube.com/watch?v=fyMTLiI0wZs"},
+    {name:"TOY BOY 200 COLPI GOLD DRAGON", price:100, link:"https://www.youtube.com/watch?v=VPrdF9lRSos"},
+    {name:"RIDER 200 COLPI GOLD DRAGON", price:100, link:"https://www.youtube.com/watch?v=57ZUUr0S3QM"},
+    {name:"LA CASA DI BERLINO 100", price:100, link:"https://www.youtube.com/watch?v=qCJE_BpkyQE"},
+    {name:"HELLBOY 100 COLPI GOLD DRAGON", price:100, link:"https://www.youtube.com/shorts/qnQOtmOQsrs"},
+    {name:"BANDICOOT 100 COLPI GOLD", price:100, link:"https://www.youtube.com/watch?v=rzjw8ash8eM"},
+    {name:"FURY 100 COLPI GOLD DRAGON", price:100, link:"https://www.youtube.com/watch?v=ofwC5RGr0N4"},
+    {name:"LONDON 100 COLPI GOLD DRAGON", price:90, link:"https://www.youtube.com/shorts/zL7maHj5Neo"},
+    {name:"GOLD DIAMOND 100 COLPI GOLD", price:90, link:"https://www.youtube.com/watch?v=T_G5ouEP3lY"},
+    {name:"CHRYS 100 COLPI GOLD DRAGON", price:90, link:"https://www.youtube.com/shorts/NNjy4mhJyjw"},
+    {name:"PASSION 200 COLPI PYROGIOCHI", price:110, link:"https://www.youtube.com/watch?v=10RNzh14BDk"},
+    {name:"EUPHORIA 200 COLPI PYROGIOCHI", price:120, link:"https://www.youtube.com/watch?v=jDGvURf1YBA"},
+    {name:"GALACTICA 150 COLPI GOLD", price:120, link:"https://www.youtube.com/watch?v=vDmq169y5RA"},
+    {name:"INFINITO 146 COLPI PYROGIOCHI", price:130, link:"https://www.youtube.com/watch?v=a231grlqEk4"},
+    {name:"SINFONIA NEL CIELO 85 COLPI PYROGIOCHI", price:140, link:"https://www.youtube.com/watch?v=CINQq-nAvU4"},
+    {name:"WHISTLE W GREEN STROBE MINE", price:150, link:"https://www.youtube.com/watch?v=fW4IYwW7UEI"},
+    {name:"PORTHOS 126 COLPI GOLD DRAGON", price:150, link:"https://www.youtube.com/watch?v=v8-RtWjOmyE"},
+    {name:"CRACKLING MINE RED & GREEN", price:160, link:"https://www.youtube.com/watch?v=dkeSOYBmUHc"},
+    {name:"CRACKLING MINE RED TAIL TO", price:160, link:"#", link:"https://www.youtube.com/watch?v=dkeSOYBmUHc"},
+    {name:"ROSSO AMORE 100 COLPI", price:160, link:"https://www.youtube.com/watch?v=AutmBjXuSBE"},
+    {name:"MAGIC WAR 134 COLPI GOLD", price:170},
+    {name:"INDEMONIATO 400 COLPI GOLD", price:170},
+    {name:"SPYRO 154 COLPI GOLD DRAGON", price:180},
+    {name:"FANTASTIC WORLD 188 COLPI", price:200},
+    {name:"MEGAPARTY EXTREME 210 COLPI", price:160},
+    {name:"MEGAPARTY EXTREME 274 COLPI", price:200},
+    {name:"DRAGO 398 COLPI GOLD DRAGON", price:230},
+    {name:"DAYLIGHT GIRL 25 COLPI", price:65, link:"https://www.youtube.com/watch?v=sloeus0mICM"},
+    {name:"DAYLIGHT BOY 25 COLPI", price:65},
+    {name:"MAGIC COCO PALM 49 COLPI", price:65, link:"https://www.youtube.com/watch?v=PL1Y9k2JB2k"},
+    {name:"RAINBOW DAYLIGHT 25 COLPI", price:65, link:"https://www.youtube.com/watch?v=2XHdoYqEj5g"},
+    {name:"COMETE FUMOGENE ROSA 25", price:65, link:"https://www.youtube.com/watch?v=FVvvZqLLupk"},
+    {name:"GOLD WAVE TO RED 49 COLPI", price:65, link:"https://www.youtube.com/watch?v=jl2QM3D1cNs"},
+    {name:"RAINBOW BY NIGHT 35 COLPI", price:70, link:"https://www.youtube.com/watch?v=_yoDzjhxNmc"}
+    ],
+    razzi: [
+        {name:"PATRIOT 25 COLPI 4 PEZZI", price:8},
+        {name:"PATRIOT 100 COPI MAGIC FIRE", price:10},
+		{name:"RAZZI VENERE 6 PEZZI MAGIC", price:14, img:"https://www.pirotecnicasarro.com/3752-medium_default/razzi-venere-6-pezzi-magic-fire.jpg"},
+    {name:"MOON TRAVEL 144 PEZZI MAGIC", price:14, img:"https://www.armeriasportguns.it/images/com_hikashop/upload/thumbnails/500x500f/moon.jpg"},
+    {name:"RAZZI MERCURIO 12 PEZZI", price:16, img:"https://www.pirotecnicasarro.com/3959-large_default/razzi-mercurio-12-pezzi-magic-fire.jpg"},
+    {name:"RAZZI MARTE 6 PEZZI MAGIC FIRE", price:16, img:"https://www.pirotecnicasarro.com/3750-large_default/razzi-marte-6-pezzi-magic-fire.jpg"},
+    {name:"RAZZI TERRA 6 PEZZI MAGIC FIRE", price:23, img:"https://www.pirotecnicasarro.com/3751-large_default/razzi-terra-6-pezzi-magic-fire.jpg"},
+    {name:"RAZZI JUPITER 9 PEZZI", price:23, img:"https://www.pirotecnicasarro.com/3753-large_default/razzi-jupiter-9-pezzi.jpg"},
+    {name:"RAZZI SQUARE DANCE 13 PEZZI", price:33, img:"https://folliedimomi.it/1608-large_default/fuochi-dartificio-f2-weco-feuerwerk-razzo-square-dance-13-pezzi-3490-eur.jpg"},
+    {name:"RAZZI SILVER & GOLD WECO 6", price:36, img:"https://www.pirotecnicasarro.com/3740-large_default/razzi-silver-gold-weco-6-pezzi.jpg"},
+    {name:"CIAK DUM ROCKET 10 PEZZI", price:26, img:"https://www.pirotecnicasarro.com/3755-large_default/ciak-dum-rocket-10-pezzi.jpg"},
+    {name:"RAZZI ROCKET MANIA 30 PEZZI", price:130, img:"https://www.piroworks.com/cdn/shop/files/Immagine16_9f5a311a-2b64-418c-9fb4-c975047770f7_1500x.jpg?v=1732045988"}
+    ],
+    monogetto: [
+        {name:"PIRASTAR CIAK DUM XL 6 PEZZI", price:16, link:"https://www.youtube.com/shorts/NRjjbRWTmhc"},
+        {name:"PIRASTAR 1\" COLOR 6 PEZZI", price:16, link:"https://www.youtube.com/watch?v=ibLpDopkEeM"}
+    ]
+};
+
+let cart = [];
+
+function showProducts(category) {
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    productsData[category].forEach((p, index) => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+            ${p.img ? `<img src="${p.img}" alt="${p.name}">` : ''}
+            <h3>${p.name}</h3>
+            <p>€${p.price}</p>
+            ${p.link ? `<a href="${p.link}" target="_blank">Vai alla pagina</a>` : ''}
+            <button onclick="addToCart('${category}', ${index})">Aggiungi al carrello</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function addToCart(category, index) {
+    const product = productsData[category][index];
+    const newTotal = cart.reduce((sum, item) => sum + item.price, 0) + product.price;
+    if (budget > 0 && newTotal > budget) {
+        alert('Hai superato il budget!');
+        return;
+    }
+    cart.push(product);
+    updateCart();
+}
+
+function updateCart() {
+    const cartContainer = document.getElementById('cart-items');
+    cartContainer.innerHTML = '';
+    cart.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<span>${item.name} (€${item.price})</span> <button onclick="removeFromCart(${i})">X</button>`;
+        cartContainer.appendChild(div);
+    });
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('total').textContent = total;
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+
+document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        showProducts(btn.dataset.category);
+    });
+	
+});
+
+showProducts('petardi');
+document.getElementById('share-cart').addEventListener('click', () => {
+    if(cart.length === 0) {
+        alert('Il carrello è vuoto!');
+        return;
+    }
+
+    // Crea il messaggio con ogni prodotto su una riga
+    let message = 'Ecco il mio carrello:\n\n';
+    cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name} - €${item.price}\n`;
+    });
+
+    // Aggiungi il totale in fondo
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    message += `\nTotale: €${total}`;
+
+    // Codifica il messaggio per l'URL
+    const encodedMessage = encodeURIComponent(message);
+
+    // Apri WhatsApp Web / App
+    const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
+});
+</script>
+</body>
+</html>
